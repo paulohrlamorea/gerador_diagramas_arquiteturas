@@ -51,8 +51,6 @@ class FMEAResponse(BaseModel):
 @app.post("/api/diagram")
 @app.post("/diagram")
 def generate_diagram(req: DiagramRequest):
-    ...
-def generate_diagram(req: DiagramRequest):
     client = get_client()
     prompt = f"""
     Você é um Engenheiro de Sistemas Sênior especialista em MBSE (Model-Based Systems Engineering).
