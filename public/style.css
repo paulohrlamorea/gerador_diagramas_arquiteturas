@@ -84,7 +84,7 @@ body {
 .tab-content { display: none; }
 .tab-content.active { display: block; }
 
-/* Card principal em 2 colunas */
+/* Card principal em 2 colunas (Aba 1: Diagramas) */
 .studio-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -95,8 +95,26 @@ body {
   overflow: hidden;
 }
 
+/* Layout FMEA empilhado: formulário em cima, matriz em largura total embaixo */
 .fmea-layout {
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 1fr;
+}
+
+.fmea-layout .panel-left {
+  border-right: none;
+  border-bottom: 1px solid var(--border);
+}
+
+.fmea-layout .panel-right {
+  width: 100%;
+}
+
+.fmea-layout .primary-btn {
+  max-width: 340px;
+}
+
+.fmea-layout .reload-note {
+  text-align: left;
 }
 
 .panel-left {
@@ -294,6 +312,7 @@ textarea:focus {
 .fmea-box {
   justify-content: flex-start;
   align-items: stretch;
+  min-height: 240px;
 }
 
 .empty-state {
@@ -343,6 +362,14 @@ th, td {
   vertical-align: top;
 }
 th { background: var(--black); color: var(--surface); white-space: nowrap; }
+
+#fmea-table th,
+#fmea-table td {
+  padding: 0.75rem 0.85rem;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
 .rpn-high { color: var(--red); font-weight: 800; }
 .hidden { display: none; }
 
@@ -354,4 +381,39 @@ th { background: var(--black); color: var(--surface); white-space: nowrap; }
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
+  .fmea-layout .primary-btn {
+    max-width: 100%;
+  }
+}
+
+.preview-actions {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+#diagram-preview-box {
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none; /* permite pinça e arraste suave no celular */
+  position: relative;
+}
+
+#diagram-preview-box:active {
+  cursor: grabbing;
+}
+
+#diagram-output {
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+#diagram-output svg {
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
 }
