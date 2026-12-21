@@ -57,11 +57,11 @@
             <button type="button" id="btn-example-diagram" class="link-btn">⇄ Experimentar um exemplo</button>
           </div>
 
-          <textarea id="diagram-input" maxlength="5000" rows="7" placeholder="Descreva os módulos, sensores, APIs ou fluxos de dados..."></textarea>
+          <textarea id="diagram-input" maxlength="20000" rows="7" placeholder="Descreva os módulos, sensores, APIs ou fluxos de dados..."></textarea>
 
           <div class="meta-row">
             <span id="diagram-status" class="status-text">Pronto para gerar</span>
-            <span id="char-count" class="char-count">0 / 5000 caracteres</span>
+            <span id="char-count" class="char-count">0 / 20000 caracteres</span>
           </div>
 
           <button id="btn-diagram" class="primary-btn">✦ Gerar Diagrama de Arquitetura</button>
@@ -70,10 +70,15 @@
 
         <!-- COLUNA DIREITA: PRÉ-VISUALIZAÇÃO -->
         <div class="panel-right">
-          <div class="preview-header">
-            <span>Pré-visualização</span>
+         <div class="preview-header">
+          <span>Pré-visualização</span>
+          <div class="preview-actions">
+            <button type="button" id="btn-zoom-out" class="copy-btn" title="Diminuir zoom">−</button>
+            <button type="button" id="btn-zoom-reset" class="copy-btn" title="Resetar zoom">100%</button>
+            <button type="button" id="btn-zoom-in" class="copy-btn" title="Aumentar zoom">+</button>
             <button id="btn-copy-mermaid" class="copy-btn">Copiar Mermaid</button>
           </div>
+        </div>
 
           <div id="diagram-preview-box" class="preview-dashed">
             <div id="diagram-output" class="mermaid-output">
@@ -102,7 +107,7 @@
             <button type="button" id="btn-example-fmea" class="link-btn">⇄ Experimentar um exemplo</button>
           </div>
 
-          <textarea id="fmea-input" maxlength="5000" rows="7" placeholder="Ex: Rastreador solar com motor de passo, sensores LoRaWAN e bateria de backup..."></textarea>
+          <textarea id="fmea-input" maxlength="20000" rows="7" placeholder="Ex: Rastreador solar com motor de passo, sensores LoRaWAN e bateria de backup..."></textarea>
 
           <div class="meta-row">
             <span id="fmea-status" class="status-text">Pronto para analisar</span>

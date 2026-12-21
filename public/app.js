@@ -24,14 +24,14 @@ document.querySelectorAll("#diagram-type-pills .pill").forEach((pill) => {
 const diagramInput = document.getElementById("diagram-input");
 const charCount = document.getElementById("char-count");
 diagramInput.addEventListener("input", () => {
-  charCount.textContent = `${diagramInput.value.length} / 5000 caracteres`;
+  charCount.textContent = `${diagramInput.value.length} / 20000 caracteres`;
 });
 
 // Botões de exemplo
 document.getElementById("btn-example-diagram").addEventListener("click", () => {
   diagramInput.value =
     "O sistema de rastreamento solar (Solar Tracker) possui sensores de luminosidade e se comunica com uma estação meteorológica local. O controlador principal analisa os dados a cada 5 minutos. Em condições normais, aciona o motor elétrico para alinhar o painel ao sol. Se o vento ultrapassar 50 km/h, comanda o motor para colocar o painel na posição horizontal de segurança (stow). Caso falte energia, a bateria de backup garante o retorno à posição segura.";
-  charCount.textContent = `${diagramInput.value.length} / 5000 caracteres`;
+  charCount.textContent = `${diagramInput.value.length} / 20000 caracteres`;
 });
 
 document.getElementById("btn-example-fmea").addEventListener("click", () => {
@@ -136,4 +136,108 @@ document.getElementById("btn-fmea").addEventListener("click", async () => {
     status.textContent = "Erro: " + err.message;
     empty.classList.remove("hidden");
   }
+});
+
+// --- ZOOM & PAN NA PRÉ-VISUALIZAÇÃO ---
+const previewBox = document.getElementById("diagram-preview-box");
+const diagramOutput = document.getElementById("diagram-output");
+const btnZoomIn = document.getElementById("btn-zoom-in");
+const btnZoomOut = document.getElementById("btn-zoom-out");
+const btnZoomReset = document.getElementById("btn-zoom-reset");
+
+let scale = 1;
+let panX = 0;
+let panY = 0;
+let isDragging = false;
+let startX = 0;
+let startY = 0;
+let initialPinchDist = null;
+let initialPinchScale = 1;
+
+function applyTransform() {
+  diagramOutput.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+  if (btnZoomReset) {
+    btnZoomReset.textContent = `${Math.round(scale * 100)}%`;
+  }
+}
+
+function resetZoom() {
+  scale = 1;
+  panX = 0;
+  panY = 0;
+  applyTransform();
+}
+
+// Botões
+btnZoomIn?.addEventListener("click", () => {
+  scale = Math.min(4, +(scale + 0.25).toFixed(2));
+  applyTransform();
+});
+
+btnZoomOut?.addEventListener("click", () => {
+  scale = Math.max(0.4, +(scale - 0.25).toFixed(2));
+  applyTransform();
+});
+
+btnZoomReset?.addEventListener("click", resetZoom);
+
+// Scroll do mouse (Zoom)
+previewBox?.addEventListener("wheel", (e) => {
+  e.preventDefault();
+  const delta = e.deltaY < 0 ? 0.15 : -0.15;
+  scale = Math.min(4, Math.max(0.4, +(scale + delta).toFixed(2)));
+  applyTransform();
+}, { passive: false });
+
+// Arrastar com o mouse
+previewBox?.addEventListener("mousedown", (e) => {
+  isDragging = true;
+  startX = e.clientX - panX;
+  startY = e.clientY - panY;
+});
+
+window.addEventListener("mousemove", (e) => {
+  if (!isDragging) return;
+  panX = e.clientX - startX;
+  panY = e.clientY - startY;
+  applyTransform();
+});
+
+window.addEventListener("mouseup", () => {
+  isDragging = false;
+});
+
+// Celular: arrastar com 1 dedo e pinça com 2 dedos
+previewBox?.addEventListener("touchstart", (e) => {
+  if (e.touches.length === 1) {
+    isDragging = true;
+    startX = e.touches[0].clientX - panX;
+    startY = e.touches[0].clientY - panY;
+  } else if (e.touches.length === 2) {
+    isDragging = false;
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    initialPinchDist = Math.hypot(dx, dy);
+    initialPinchScale = scale;
+  }
+}, { passive: false });
+
+previewBox?.addEventListener("touchmove", (e) => {
+  e.preventDefault();
+  if (e.touches.length === 1 && isDragging) {
+    panX = e.touches[0].clientX - startX;
+    panY = e.touches[0].clientY - startY;
+    applyTransform();
+  } else if (e.touches.length === 2 && initialPinchDist) {
+    const dx = e.touches[0].clientX - e.touches[1].clientX;
+    const dy = e.touches[0].clientY - e.touches[1].clientY;
+    const currentDist = Math.hypot(dx, dy);
+    scale = Math.min(4, Math.max(0.4, initialPinchScale * (currentDist / initialPinchDist)));
+    applyTransform();
+  }
+}, { passive: false });
+
+previewBox?.addEventListener("touchend", () => {
+  isDragging = false;
+  initialPinchDist = null;
 });
