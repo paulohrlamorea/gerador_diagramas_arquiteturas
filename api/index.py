@@ -105,3 +105,11 @@ def generate_fmea(req: FMEARequest):
 @app.get("/health")
 def health():
     return {"status": "ok"}
+
+from fastapi import Request
+
+@app.api_route("/{path_name:path}", methods=["GET", "POST"])
+async def catch_all(request: Request, path_name: str):
+    return {
+        "detail": f"Caminho recebido pela Vercel: '{path_name}' | URL: '{request.url.path}'"
+    }
