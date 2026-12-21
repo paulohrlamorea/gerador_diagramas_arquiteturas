@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SysEng AI Studio — MBSE & Safety</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Biblioteca Mermaid.js para renderizar os diagramas -->
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    window.mermaid = mermaid;
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">MBSE + AI</span>
+      <h1>SysEng AI Studio</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="diagram-tab">1. Gerador de Arquitetura</button>
+      <button class="tab-btn" data-tab="fmea-tab">2. Advogado do Diabo (FMEA)</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ABA 1: DIAGRAMA -->
+    <section id="diagram-tab" class="tab-content active">
+      <div class="card">
+        <h2>Texto para Diagrama de Arquitetura</h2>
+        <p class="subtitle">Descreva como os subsistemas conversam e a IA gera o diagrama Mermaid.js em tempo real.</p>
+        <textarea id="diagram-input" rows="4" placeholder="Ex: O rastreador solar lê o ângulo do sol e recebe alertas da estação meteorológica. Se o vento passar de 50 km/h, o controlador ignora o sol e comanda o motor para travar o painel na posição horizontal de segurança..."></textarea>
+        <div class="actions">
+          <button id="btn-diagram" class="primary-btn">Gerar Diagrama</button>
+          <button id="btn-copy-mermaid" class="secondary-btn">Copiar Código Mermaid</button>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <h3>Visualização da Arquitetura</h3>
+        <div id="diagram-status" class="status"></div>
+        <div id="diagram-output" class="mermaid-box">O diagrama aparecerá aqui.</div>
+        <pre id="mermaid-raw" class="raw-code hidden"></pre>
+      </div>
+    </section>
+
+    <!-- ABA 2: FMEA -->
+    <section id="fmea-tab" class="tab-content">
+      <div class="card">
+        <h2>Analisador Preditivo de Falhas (FMEA / Safety)</h2>
+        <p class="subtitle">Descreva o sistema para a IA atuar como "Advogado do Diabo", apontando falhas em cascata e riscos.</p>
+        <textarea id="fmea-input" rows="4" placeholder="Ex: Sistema de rastreamento solar com painel fotovoltaico, motor elétrico de passo, sensor de chuva/vento via LoRaWAN e bateria de backup para retorno à posição segura em caso de queda de energia..."></textarea>
+        <div class="actions">
+          <button id="btn-fmea" class="primary-btn danger">Executar Análise FMEA</button>
+        </div>
+      </div>
+
+      <div class="card output-card">
+        <h3>Matriz de Riscos e Falhas em Cascata</h3>
+        <div id="fmea-status" class="status"></div>
+        <p id="fmea-summary" class="summary-box hidden"></p>
+        <div class="table-wrapper">
+          <table id="fmea-table" class="hidden">
+            <thead>
+              <tr>
+                <th>Componente</th>
+                <th>Modo de Falha</th>
+                <th>Efeito em Cascata</th>
+                <th>S</th>
+                <th>O</th>
+                <th>D</th>
+                <th>RPN</th>
+                <th>Advogado do Diabo</th>
+                <th>Mitigação</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
