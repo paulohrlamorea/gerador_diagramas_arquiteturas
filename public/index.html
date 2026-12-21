@@ -3,80 +3,143 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SysEng AI Studio — MBSE & Safety</title>
+  <title>SysEng AI Studio — Gerador de Diagramas & FMEA</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- Biblioteca Mermaid.js para renderizar os diagramas -->
   <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({ startOnLoad: false, theme: 'dark' });
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#ffffff',
+        primaryTextColor: '#0a0a0a',
+        primaryBorderColor: '#dc2626',
+        lineColor: '#0a0a0a',
+        secondaryColor: '#fef2f2',
+        tertiaryColor: '#f5f5f5'
+      }
+    });
     window.mermaid = mermaid;
   </script>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span class="badge">MBSE + AI</span>
+      <span class="logo-icon">✦</span>
       <h1>SysEng AI Studio</h1>
     </div>
     <nav class="tabs">
-      <button class="tab-btn active" data-tab="diagram-tab">1. Gerador de Arquitetura</button>
+      <button class="tab-btn active" data-tab="diagram-tab">1. Gerador de Diagramas</button>
       <button class="tab-btn" data-tab="fmea-tab">2. Advogado do Diabo (FMEA)</button>
     </nav>
   </header>
 
-  <main class="container">
-    <!-- ABA 1: DIAGRAMA -->
+  <main class="page-wrap">
+    <!-- ABA 1: GERADOR DE DIAGRAMAS (SPLIT VIEW) -->
     <section id="diagram-tab" class="tab-content active">
-      <div class="card">
-        <h2>Texto para Diagrama de Arquitetura</h2>
-        <p class="subtitle">Descreva como os subsistemas conversam e a IA gera o diagrama Mermaid.js em tempo real.</p>
-        <textarea id="diagram-input" rows="4" placeholder="Ex: O rastreador solar lê o ângulo do sol e recebe alertas da estação meteorológica. Se o vento passar de 50 km/h, o controlador ignora o sol e comanda o motor para travar o painel na posição horizontal de segurança..."></textarea>
-        <div class="actions">
-          <button id="btn-diagram" class="primary-btn">Gerar Diagrama</button>
-          <button id="btn-copy-mermaid" class="secondary-btn">Copiar Código Mermaid</button>
-        </div>
-      </div>
+      <div class="studio-card">
+        <!-- COLUNA ESQUERDA: CONTROLES -->
+        <div class="panel-left">
+          <div class="panel-header">
+            <span class="icon-box">✦</span>
+            <h2>Gerador de Diagramas de Arquitetura</h2>
+          </div>
 
-      <div class="card output-card">
-        <h3>Visualização da Arquitetura</h3>
-        <div id="diagram-status" class="status"></div>
-        <div id="diagram-output" class="mermaid-box">O diagrama aparecerá aqui.</div>
-        <pre id="mermaid-raw" class="raw-code hidden"></pre>
+          <div class="pills-row" id="diagram-type-pills">
+            <button type="button" class="pill active" data-type="Arquitetura do sistema">Arquitetura do sistema</button>
+            <button type="button" class="pill" data-type="IA / rede neural">IA / rede neural</button>
+            <button type="button" class="pill" data-type="Arquitetura em camadas">Arquitetura em camadas</button>
+            <button type="button" class="pill" data-type="Microsserviços e nuvem">Microsserviços e nuvem</button>
+          </div>
+
+          <div class="label-row">
+            <label for="diagram-input">Descreva a arquitetura do seu sistema</label>
+            <button type="button" id="btn-example-diagram" class="link-btn">⇄ Experimentar um exemplo</button>
+          </div>
+
+          <textarea id="diagram-input" maxlength="5000" rows="7" placeholder="Descreva os módulos, sensores, APIs ou fluxos de dados..."></textarea>
+
+          <div class="meta-row">
+            <span id="diagram-status" class="status-text">Pronto para gerar</span>
+            <span id="char-count" class="char-count">0 / 5000 caracteres</span>
+          </div>
+
+          <button id="btn-diagram" class="primary-btn">✦ Gerar Diagrama de Arquitetura</button>
+        </div>
+
+        <!-- COLUNA DIREITA: PRÉ-VISUALIZAÇÃO -->
+        <div class="panel-right">
+          <div class="preview-header">
+            <span>Pré-visualização</span>
+            <button id="btn-copy-mermaid" class="copy-btn">Copiar Mermaid</button>
+          </div>
+
+          <div id="diagram-preview-box" class="preview-dashed">
+            <div id="diagram-output" class="mermaid-output">
+              <div class="empty-state">
+                <span class="badge-example">Exemplo</span>
+                <p>Descreva o seu sistema ao lado e clique em <strong>Gerar Diagrama de Arquitetura</strong> para visualizar o fluxograma aqui.</p>
+              </div>
+            </div>
+          </div>
+          <pre id="mermaid-raw" class="raw-code hidden"></pre>
+        </div>
       </div>
     </section>
 
-    <!-- ABA 2: FMEA -->
+    <!-- ABA 2: FMEA (SPLIT VIEW) -->
     <section id="fmea-tab" class="tab-content">
-      <div class="card">
-        <h2>Analisador Preditivo de Falhas (FMEA / Safety)</h2>
-        <p class="subtitle">Descreva o sistema para a IA atuar como "Advogado do Diabo", apontando falhas em cascata e riscos.</p>
-        <textarea id="fmea-input" rows="4" placeholder="Ex: Sistema de rastreamento solar com painel fotovoltaico, motor elétrico de passo, sensor de chuva/vento via LoRaWAN e bateria de backup para retorno à posição segura em caso de queda de energia..."></textarea>
-        <div class="actions">
-          <button id="btn-fmea" class="primary-btn danger">Executar Análise FMEA</button>
-        </div>
-      </div>
+      <div class="studio-card fmea-layout">
+        <div class="panel-left">
+          <div class="panel-header">
+            <span class="icon-box">⚠</span>
+            <h2>Advogado do Diabo (FMEA)</h2>
+          </div>
 
-      <div class="card output-card">
-        <h3>Matriz de Riscos e Falhas em Cascata</h3>
-        <div id="fmea-status" class="status"></div>
-        <p id="fmea-summary" class="summary-box hidden"></p>
-        <div class="table-wrapper">
-          <table id="fmea-table" class="hidden">
-            <thead>
-              <tr>
-                <th>Componente</th>
-                <th>Modo de Falha</th>
-                <th>Efeito em Cascata</th>
-                <th>S</th>
-                <th>O</th>
-                <th>D</th>
-                <th>RPN</th>
-                <th>Advogado do Diabo</th>
-                <th>Mitigação</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
+          <div class="label-row">
+            <label for="fmea-input">Descreva o sistema para análise de falhas</label>
+            <button type="button" id="btn-example-fmea" class="link-btn">⇄ Experimentar um exemplo</button>
+          </div>
+
+          <textarea id="fmea-input" maxlength="5000" rows="7" placeholder="Ex: Rastreador solar com motor de passo, sensores LoRaWAN e bateria de backup..."></textarea>
+
+          <div class="meta-row">
+            <span id="fmea-status" class="status-text">Pronto para analisar</span>
+          </div>
+
+          <button id="btn-fmea" class="primary-btn">✦ Executar Análise FMEA</button>
+        </div>
+
+        <div class="panel-right">
+          <div class="preview-header">
+            <span>Matriz de Riscos e Falhas em Cascata</span>
+          </div>
+
+          <div class="preview-dashed fmea-box">
+            <p id="fmea-summary" class="summary-box hidden"></p>
+            <div id="fmea-empty" class="empty-state">
+              <span class="badge-example">Segurança</span>
+              <p>A matriz FMEA com severidade, ocorrência, detecção e RPN aparecerá aqui.</p>
+            </div>
+            <div class="table-wrapper">
+              <table id="fmea-table" class="hidden">
+                <thead>
+                  <tr>
+                    <th>Componente</th>
+                    <th>Modo de Falha</th>
+                    <th>Efeito em Cascata</th>
+                    <th>S</th>
+                    <th>O</th>
+                    <th>D</th>
+                    <th>RPN</th>
+                    <th>Advogado do Diabo</th>
+                    <th>Mitigação</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
         </div>
       </div>
     </section>

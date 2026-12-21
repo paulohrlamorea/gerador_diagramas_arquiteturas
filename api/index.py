@@ -48,8 +48,10 @@ class FMEAResponse(BaseModel):
     itens: List[FMEAItem]
 
 # --- ROTAS DA API ---
-
 @app.post("/api/diagram")
+@app.post("/diagram")
+def generate_diagram(req: DiagramRequest):
+    ...
 def generate_diagram(req: DiagramRequest):
     client = get_client()
     prompt = f"""
@@ -77,6 +79,7 @@ def generate_diagram(req: DiagramRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.post("/api/fmea", response_model=FMEAResponse)
+@app.post("/fmea", response_model=FMEAResponse)
 def generate_fmea(req: FMEARequest):
     client = get_client()
     prompt = f"""
