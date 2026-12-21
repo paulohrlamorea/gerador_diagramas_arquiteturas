@@ -27,16 +27,18 @@ diagramInput.addEventListener("input", () => {
   charCount.textContent = `${diagramInput.value.length} / 20000 caracteres`;
 });
 
-// Botões de exemplo
+// Botões de modelo base / cenário de teste (Inteligência Artificial)
 document.getElementById("btn-example-diagram").addEventListener("click", () => {
   diagramInput.value =
-    "O sistema de rastreamento solar (Solar Tracker) possui sensores de luminosidade e se comunica com uma estação meteorológica local. O controlador principal analisa os dados a cada 5 minutos. Em condições normais, aciona o motor elétrico para alinhar o painel ao sol. Se o vento ultrapassar 50 km/h, comanda o motor para colocar o painel na posição horizontal de segurança (stow). Caso falte energia, a bateria de backup garante o retorno à posição segura.";
+    "Pipeline de RAG (Retrieval-Augmented Generation) com API Gateway recebendo perguntas do usuário, módulo de embeddings que converte o texto em vetores, banco vetorial (Qdrant) para busca semântica nos documentos internos, orquestrador que monta o prompt com o contexto recuperado e envia para o LLM, além de um filtro de guardrails na saída para bloquear vazamento de dados e alucinações antes de responder ao cliente.";
   charCount.textContent = `${diagramInput.value.length} / 20000 caracteres`;
+  document.getElementById("diagram-status").textContent = "Modelo base carregado. Pronto para gerar.";
 });
 
 document.getElementById("btn-example-fmea").addEventListener("click", () => {
   document.getElementById("fmea-input").value =
-    "Sistema de rastreamento solar composto por painel fotovoltaico, motor elétrico de passo com redutor mecânico, controlador central, sensores de vento e chuva via rede sem fio (LoRaWAN) e bateria de backup para retorno à posição de segurança.";
+    "Agente autônomo de IA integrado a um ERP corporativo via API, utilizando um LLM com arquitetura RAG em banco vetorial de documentos internos. O sistema possui permissão de leitura e escrita para aprovar solicitações financeiras, executar consultas SQL geradas dinamicamente e disparar notificações por e-mail sem revisão humana obrigatória.";
+  document.getElementById("fmea-status").textContent = "Cenário de teste carregado. Pronto para analisar.";
 });
 
 // --- PROJETO 1: GERADOR DE DIAGRAMA ---
@@ -62,8 +64,8 @@ document.getElementById("btn-diagram").addEventListener("click", async () => {
     if (!res.ok) throw new Error(data.detail || "Erro na API");
 
     if (!data.mermaid_code) {
-  throw new Error(data.detail || "A API não retornou o código Mermaid.");
-}
+      throw new Error(data.detail || "A API não retornou o código Mermaid.");
+    }
 
     lastMermaidCode = data.mermaid_code;
     raw.textContent = lastMermaidCode;
@@ -71,6 +73,7 @@ document.getElementById("btn-diagram").addEventListener("click", async () => {
 
     const { svg } = await window.mermaid.render("generated-diagram", lastMermaidCode);
     output.innerHTML = svg;
+    resetZoom();
     status.textContent = "Diagrama gerado com sucesso!";
   } catch (err) {
     status.textContent = "Erro: " + err.message;
