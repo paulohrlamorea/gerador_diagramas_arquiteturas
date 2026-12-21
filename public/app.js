@@ -53,7 +53,7 @@ document.getElementById("btn-diagram").addEventListener("click", async () => {
   raw.classList.add("hidden");
 
   try {
-    const res = await fetch("/api/diagram", {
+    const res = await fetch("/api/index.py?action=diagram", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ description: `[Tipo: ${selectedType}] ${rawDesc}` }),
@@ -102,7 +102,7 @@ document.getElementById("btn-fmea").addEventListener("click", async () => {
   tbody.innerHTML = "";
 
   try {
-    const res = await fetch("/api/fmea", {
+    const res = await fetch("/api/index.py?action=fmea", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ system_description }),

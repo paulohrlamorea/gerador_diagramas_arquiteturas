@@ -1,6 +1,6 @@
 import os
 from typing import List
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -24,14 +24,6 @@ def get_client():
         raise HTTPException(status_code=500, detail="GEMINI_API_KEY não configurada.")
     return genai.Client(api_key=api_key)
 
-# --- MODELOS DE DADOS ---
-
-class DiagramRequest(BaseModel):
-    description: str
-
-class FMEARequest(BaseModel):
-    system_description: str
-
 class FMEAItem(BaseModel):
     componente: str = Field(description="Nome do componente ou subsistema")
     modo_falha: str = Field(description="Como o componente pode falhar")
@@ -47,70 +39,71 @@ class FMEAResponse(BaseModel):
     resumo_risco: str
     itens: List[FMEAItem]
 
-# --- ROTAS DA API ---
+@app.post("/api/index.py")
 @app.post("/api/diagram")
-@app.post("/diagram")
-def generate_diagram(req: DiagramRequest):
+@app.post("/api/fmea")
+async def handle_api(request: Request):
+    body = await request.json()
+    action = request.query_params.get("action") or body.get("action")
+
+    if not action:
+        if "system_description" in body:
+            action = "fmea"
+        else:
+            action = "diagram"
+
     client = get_client()
-    prompt = f"""
-    Você é um Engenheiro de Sistemas Sênior especialista em MBSE (Model-Based Systems Engineering).
-    Converta a descrição abaixo em um diagrama Mermaid.js claro, técnico e bem estruturado.
-    Use 'flowchart TD' ou 'flowchart LR' (ou 'sequenceDiagram' se fizer mais sentido).
-    
-    Regras estritas:
-    - Retorne APENAS o código Mermaid puro.
-    - NÃO inclua blocos de markdown como ```mermaid ou ```.
-    - Use nomes de nós curtos e sem caracteres especiais problemáticos entre aspas duplas quando necessário.
-    
-    Descrição do sistema:
-    {req.description}
-    """
-    try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-        )
-        code = response.text.strip()
-        code = code.replace("```mermaid", "").replace("```", "").strip()
-        return {"mermaid_code": code}
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
 
-@app.post("/api/fmea", response_model=FMEAResponse)
-@app.post("/fmea", response_model=FMEAResponse)
-def generate_fmea(req: FMEARequest):
-    client = get_client()
-    prompt = f"""
-    Você é um Engenheiro de Segurança de Sistemas (System Safety / ARP4761 / FMEA) atuando como 'Advogado do Diabo'.
-    Analise a descrição do sistema abaixo e identifique de 4 a 6 modos de falha críticos, incluindo cenários combinados e falhas silenciosas.
-    
-    Sistema para análise:
-    {req.system_description}
-    """
-    try:
-        response = client.models.generate_content(
-            model="gemini-2.5-flash",
-            contents=prompt,
-            config=types.GenerateContentConfig(
-                response_mime_type="application/json",
-                response_schema=FMEAResponse,
-                temperature=0.3,
-            ),
-        )
-        return FMEAResponse.model_validate_json(response.text)
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
-    
-@app.get("/api/health")
-@app.get("/health")
-def health():
-    return {"status": "ok"}
+    if action == "diagram":
+        description = body.get("description", "").strip()
+        if not description:
+            raise HTTPException(status_code=400, detail="Descrição vazia.")
+        prompt = f"""
+        Você é um Engenheiro de Sistemas Sênior especialista em MBSE (Model-Based Systems Engineering).
+        Converta a descrição abaixo em um diagrama Mermaid.js claro, técnico e bem estruturado.
+        Use 'flowchart TD' ou 'flowchart LR' (ou 'sequenceDiagram' se fizer mais sentido).
 
-from fastapi import Request
+        Regras estritas:
+        - Retorne APENAS o código Mermaid puro.
+        - NÃO inclua blocos de markdown como ```mermaid ou ```.
+        - Use nomes de nós curtos e sem caracteres especiais problemáticos entre aspas duplas quando necessário.
 
-@app.api_route("/{path_name:path}", methods=["GET", "POST"])
-async def catch_all(request: Request, path_name: str):
-    raise HTTPException(
-        status_code=404,
-        detail=f"Caminho recebido pela Vercel: '{path_name}' | URL: '{request.url.path}'"
-    )
+        Descrição do sistema:
+        {description}
+        """
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+            )
+            code = response.text.strip().replace("```mermaid", "").replace("```", "").strip()
+            return {"mermaid_code": code}
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    elif action == "fmea":
+        system_description = body.get("system_description", "").strip()
+        if not system_description:
+            raise HTTPException(status_code=400, detail="Descrição do sistema vazia.")
+        prompt = f"""
+        Você é um Engenheiro de Segurança de Sistemas (System Safety / ARP4761 / FMEA) atuando como 'Advogado do Diabo'.
+        Analise a descrição do sistema abaixo e identifique de 4 a 6 modos de falha críticos, incluindo cenários combinados e falhas silenciosas.
+
+        Sistema para análise:
+        {system_description}
+        """
+        try:
+            response = client.models.generate_content(
+                model="gemini-2.5-flash",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    response_schema=FMEAResponse,
+                    temperature=0.3,
+                ),
+            )
+            return FMEAResponse.model_validate_json(response.text)
+        except Exception as e:
+            raise HTTPException(status_code=500, detail=str(e))
+
+    raise HTTPException(status_code=400, detail="Ação inválida.")
