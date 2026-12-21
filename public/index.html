@@ -54,7 +54,7 @@
 
           <div class="label-row">
             <label for="diagram-input">Descreva a arquitetura do seu sistema</label>
-            <button type="button" id="btn-example-diagram" class="link-btn">⇄ Experimentar um exemplo</button>
+            <button type="button" id="btn-example-diagram" class="link-btn">Carregar modelo base</button>
           </div>
 
           <textarea id="diagram-input" maxlength="20000" rows="7" placeholder="Descreva os módulos, sensores, APIs ou fluxos de dados..."></textarea>
@@ -70,20 +70,20 @@
 
         <!-- COLUNA DIREITA: PRÉ-VISUALIZAÇÃO -->
         <div class="panel-right">
-         <div class="preview-header">
-          <span>Pré-visualização</span>
-          <div class="preview-actions">
-            <button type="button" id="btn-zoom-out" class="copy-btn" title="Diminuir zoom">−</button>
-            <button type="button" id="btn-zoom-reset" class="copy-btn" title="Resetar zoom">100%</button>
-            <button type="button" id="btn-zoom-in" class="copy-btn" title="Aumentar zoom">+</button>
-            <button id="btn-copy-mermaid" class="copy-btn">Copiar Mermaid</button>
+          <div class="preview-header">
+            <span>Pré-visualização</span>
+            <div class="preview-actions">
+              <button type="button" id="btn-zoom-out" class="copy-btn" title="Diminuir zoom">−</button>
+              <button type="button" id="btn-zoom-reset" class="copy-btn" title="Resetar zoom">100%</button>
+              <button type="button" id="btn-zoom-in" class="copy-btn" title="Aumentar zoom">+</button>
+              <button id="btn-copy-mermaid" class="copy-btn">Copiar Mermaid</button>
+            </div>
           </div>
-        </div>
 
           <div id="diagram-preview-box" class="preview-dashed">
             <div id="diagram-output" class="mermaid-output">
               <div class="empty-state">
-                <span class="badge-example">Exemplo</span>
+                <span class="badge-example">Arquitetura</span>
                 <p>Descreva o seu sistema ao lado e clique em <strong>Gerar Diagrama de Arquitetura</strong> para visualizar o fluxograma aqui.</p>
               </div>
             </div>
@@ -93,7 +93,7 @@
       </div>
     </section>
 
-    <!-- ABA 2: FMEA (SPLIT VIEW) -->
+    <!-- ABA 2: FMEA (EMPILHADO) -->
     <section id="fmea-tab" class="tab-content">
       <div class="studio-card fmea-layout">
         <div class="panel-left">
@@ -104,7 +104,7 @@
 
           <div class="label-row">
             <label for="fmea-input">Descreva o sistema para análise de falhas</label>
-            <button type="button" id="btn-example-fmea" class="link-btn">⇄ Experimentar um exemplo</button>
+            <button type="button" id="btn-example-fmea" class="link-btn">Carregar cenário de teste</button>
           </div>
 
           <textarea id="fmea-input" maxlength="20000" rows="7" placeholder="Ex: Rastreador solar com motor de passo, sensores LoRaWAN e bateria de backup..."></textarea>
