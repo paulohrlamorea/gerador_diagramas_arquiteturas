@@ -61,6 +61,10 @@ document.getElementById("btn-diagram").addEventListener("click", async () => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || "Erro na API");
 
+    if (!data.mermaid_code) {
+  throw new Error(data.detail || "A API não retornou o código Mermaid.");
+}
+
     lastMermaidCode = data.mermaid_code;
     raw.textContent = lastMermaidCode;
     raw.classList.remove("hidden");
