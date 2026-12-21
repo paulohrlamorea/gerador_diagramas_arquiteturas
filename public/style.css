@@ -244,6 +244,14 @@ textarea:focus {
   background: var(--red-hover);
 }
 
+.reload-note {
+  margin-top: -0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.4;
+}
+
 /* Área de pré-visualização */
 .preview-header {
   display: flex;
