@@ -102,3 +102,8 @@ def generate_fmea(req: FMEARequest):
         return FMEAResponse.model_validate_json(response.text)
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
+    
+@app.get("/api/health")
+@app.get("/health")
+def health():
+    return {"status": "ok"}
