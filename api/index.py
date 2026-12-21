@@ -68,7 +68,8 @@ async def handle_api(request: Request):
         - Retorne APENAS o código Mermaid puro.
         - NÃO inclua blocos de markdown como ```mermaid ou ```.
         - Use nomes de nós curtos e sem caracteres especiais problemáticos entre aspas duplas quando necessário.
-
+        - Em textos de setas (|texto|), SEMPRE coloque o texto entre aspas duplas se houver parênteses, barras ou caracteres especiais, ou evite parênteses. Ex: E -->|"Posição Horizontal (Stow)"| F
+        
         Descrição do sistema:
         {description}
         """
