@@ -1,4 +1,4 @@
-# FaultLens
+# Prevenção de B.O.
 
 Aplicação web full-stack em produção que transforma **especificações técnicas em texto livre** (até 20.000 caracteres) em **diagramas de arquitetura (Mermaid.js)** e **matrizes de risco FMEA estruturadas** utilizando **Python (FastAPI)**, **Pydantic** e **Google Gemini API**.
 
